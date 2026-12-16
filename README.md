@@ -6,7 +6,7 @@ Base: Universal 5.0 Beta 8.3 · xiaomi.eu HyperOS 3.0 / Android 16 · by `bornde
 
 ---
 
-## What's fixed in v5.56 / Что исправлено в v5.56
+## What's new and fixed in v5.58.0 / Что нового и исправлено в v5.58.0
 
 **English**
 - Camera not launching on any Magisk (stable & Alpha): removed a stale `oat/` dir that broke dexopt (`run-from-apk`) — the root cause.
@@ -74,4 +74,4 @@ If the camera still fails: Action menu → item 4 (AOT Speed compile).
 ## Links / Ссылки
 - Releases: https://github.com/bjorndith-cmd/Mi_Master_Camera_Combo/releases
 - Telegram: https://t.me/Mi_Master_Camera_Combo
-- Manuals / Мануалы: `MANUAL_Mi13U_v6.6_EU_RU.md`, `ADVANCED_SETTINGS_GUIDE_Mi13U.md`, `LAB_SETTINGS_GUIDE_Mi13U.md`, `UNIVERSAL_SETTINGS_GUIDE_Mi13U.md`
+- Manuals / Мануалы: `MANUAL_Mi13U_v5.58.0_EU_RU.md`, `ADVANCED_SETTINGS_GUIDE_Mi13U.md`, `LAB_SETTINGS_GUIDE_Mi13U.md`, `UNIVERSAL_SETTINGS_GUIDE_Mi13U.md`

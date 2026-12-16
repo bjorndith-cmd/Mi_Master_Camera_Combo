@@ -21,3 +21,8 @@ dist/
 temp_*/
 .DS_Store
 Thumbs.db
+
+# release artifacts & backups
+/releases/*.zip
+*.zip
+/_backup_*/

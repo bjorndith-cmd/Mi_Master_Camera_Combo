@@ -1,7 +1,7 @@
-# Мануал: Master Camera Combo v6.6 EU
-### Xiaomi 13 Ultra (ishtar) · xiaomi.eu · HyperOS 3 / Android 16
+# Мануал: Master Camera Combo v5.58.0 EU
+### Xiaomi 13 Ultra (ishtar) & 14 Pro (shennong) & 14 Ultra (aurora) · xiaomi.eu · HyperOS 3 / Android 16
 
-Файл модуля: `Mi13U_Master_Camera_Combo_5_v6.6_EU_LocalAI_by_borndead.zip`  
+Файл модуля: `Mi13U_Master_Camera_Combo_5_v5.58.0_EU_LocalAI_by_borndead.zip`  
 Репозиторий проекта: `https://github.com/bjorndith-cmd/Mi_Master_Camera_Combo`
 
 > В этом мануале настройки называются так, как они подписаны в камере. Латинские имена в скобках — технические ключи (`pref_*`), по ним можно искать в логах. Номера пунктов меню не используются: нумерация меняется между сборками.
@@ -13,10 +13,10 @@
 | Слой | Что это | Зачем |
 |---|---|---|
 | **Payload** | MiuiCamera **Universal 5.0 Beta 8.3** (versionCode 599830000) + 55 библиотек | сама камера, проверенная на xiaomi.eu A16 |
-| **Фиче-слой 6.8** | свойства + конфиги: SAT-зум видео, конверт 50 Мп, MIVI-контракт, диафрагма, портрет, Leica-пресеты | функции, которые в 5.0-payload сами не включались |
-| **device_features** | аддитивный `zzz_borndead_camera.xml`, **204 ключа** (пак 5.0 + пак 6.8) | флаги режимов: 8K, 4K120, Dolby, Street, Director, Super Moon, Super Macro, зум-кнопки. Стоковый `ishtar.xml` не заменяется |
+| **Фиче-слой Master Suite** | свойства + конфиги: SAT-зум видео, конверт 50 Мп, MIVI-контракт, диафрагма, портрет, Leica-пресеты | функции, которые в 5.0-payload сами не включались |
+| **device_features** | аддитивный `zzz_borndead_camera.xml`, **204 ключа** (пак 5.0 + пак Master Suite) | флаги режимов: 8K, 4K120, Dolby, Street, Director, Super Moon, Super Macro, зум-кнопки. Стоковый `ishtar.xml` не заменяется |
 | **Права** | privapp-allowlist на 42 разрешения | чтобы вкладки «Улучшения»/«Бьютификация» реально включались |
-| **ИИ-пак v6.6** | AISP + AINR + CyberFocus + MIVI SR + AI-сцена/коуч/режиссёр + ИИ-редактор галереи | всё считается **на устройстве** (NPU/DSP), облако выключено |
+| **ИИ-пак v5.58.0** | AISP + AINR + CyberFocus + MIVI SR + AI-сцена/коуч/режиссёр + ИИ-редактор галереи | всё считается **на устройстве** (NPU/DSP), облако выключено |
 | **Логи** | `/sdcard/Download/CameraMod_Logs` | диагностика: что реально происходит в камере |
 
 ---
@@ -25,13 +25,13 @@
 
 1. Снести прежние модули камеры (в том числе старые версии этого) → **перезагрузка**.
 2. Magisk/KernelSU → Модули → «Установить из хранилища» → выбрать ZIP.
-3. В логе установки: баннер `Master Camera Combo v6.6 EU` и `Payload: MiuiCamera Universal 5.0 Beta 8.3`.
+3. В логе установки: баннер `Master Camera Combo v5.58.0 EU` и `Payload: MiuiCamera Universal 5.0 Beta 8.3`.
 4. **Перезагрузка обязательна.**
 5. Проверка: Magisk → модуль → **Action → 1) Status**.
 
 Ожидаемо в статусе:
 ```
-Build       : v6.6-EU-A16 (5.0 Beta 8.3 + 6.8 layer + LOCAL AI)
+Build       : v5.58.0-EU-A16 (5.0 Beta 8.3 + Master Layer + LOCAL AI)
 Camera ver  : versionName=Universal 5.0 Beta 8.3
 MIVI cache  : PRESENT
 LOCAL AI    : ON (AISP/AINR/CyberFocus/SR, default)
@@ -59,7 +59,7 @@ AISP/ASD    : ON (Leica render, default)
 | 7) Manual reset | сброс счётчиков и флагов |
 | 8) Toggle AISP/ASD | **Leica-рендер ↔ быстро и нейтрально**. Если фото уходят в синеву или тормозят — переключить в OFF |
 | 9) Toggle 50 MP envelope | вкл/выкл конверт размеров (лечение «1.6 Мп») |
-| 10) Toggle LOCAL AI pack | **весь ИИ-пак v6.6**: AISP + AINR + CyberFocus + MIVI SR + ИИ-редактор галереи |
+| 10) Toggle LOCAL AI pack | **весь ИИ-пак v5.58.0**: AISP + AINR + CyberFocus + MIVI SR + ИИ-редактор галереи |
 | 0) SELinux probe | permissive на 20 с + сбор запретов (для глубокой диагностики) |
 
 ---
@@ -92,7 +92,7 @@ AISP/ASD    : ON (Leica render, default)
 
 ---
 
-## 5. Что даёт ИИ-пак v6.6 (и как проверить)
+## 5. Что даёт ИИ-пак v5.58.0 (и как проверить)
 
 Всё локально: **Snapdragon 8 Gen 2 + Hexagon DSP**, облако выключено (`cloud.*=0`).
 
@@ -129,7 +129,7 @@ AISP/ASD    : ON (Leica render, default)
 - Снимок во время записи (`support_recording_snap`).
 
 **Сервисное**
-- Логи в `/sdcard/Download/CameraMod_Logs` (маркер `BUILD: v6.6-EU-A16`).
+- Логи в `/sdcard/Download/CameraMod_Logs` (маркер `BUILD: v5.58.0-EU-A16`).
 - Bootloop saver, быстрый откат, Action-меню.
 
 ---
@@ -138,7 +138,7 @@ AISP/ASD    : ON (Leica render, default)
 
 1. **`com.miui.extraphoto` в этой прошивке нет.** Без него ИИ-редактор галереи (ластик, расширение кадра) может не появиться, даже при включённых свойствах. Решение: доустановить MiuiExtraPhoto из стоковой сборки HyperOS 3 либо пользоваться галереей xiaomi.eu «как есть».
 2. **8K/4K120 зависят от HAL прошивки.** Флаги и сессии камера создаёт (в логе видно `recordSurface … 7680x4320`), но реальная запись — как решит vendor-слой. Если режим есть в меню, но файл не пишется — это ограничение ROM, а не модуля.
-3. **Код 6.8 не переносится.** Всё, что живёт в самом приложении 6.8 (например, «Picture Style» как движок), в payload 5.0 включить нельзя — перенесены только свойства, флаги и конфиги.
+3. **Сторонняя ветка 6.x исключена: модуль полностью базируется на стабильной ветке v5.** Всё, что живёт в самом приложении 6.8 (например, «Picture Style» как движок), в payload 5.0 включить нельзя — перенесены только свойства, флаги и конфиги.
 4. **ИИ и скорость** — обратная связь: AISP/AINR дают лучший кадр, но затвор медленнее. Если не нравится — Action → 10).
 5. **Синева на фото** — если появится, переключить Action → **8) Toggle AISP/ASD** (в fix2 это лечило оттенок).
 6. **Мелкие фото (1.6 Мп)** — проверять Action → **9)** (конверт) и **2)** (MIVI-кэш), затем перезагрузка.
@@ -167,7 +167,7 @@ AISP/ASD    : ON (Leica render, default)
 | Фото с синим оттенком | ИИ-цветокоррекция под чужой сенсор | Action → 8) |
 | Видео пишется, но зум резкий | SAT-линза отключена или зум ограничен EIS | Лаборатория: «Выключить линзу SAT» ВЫКЛ, «Ограничить…при EIS» ВЫКЛ |
 | Иконка камеры пропала | конфликт оверлеев/пакетов | Action → 5), перезагрузка, прислать логи |
-| «close failed: EPERM» в логах | камера не могла перезаписать свой конфиг | исправлено в v6.6 (права `media_rw`); если повторится — прислать логи |
+| «close failed: EPERM» в логах | камера не могла перезаписать свой конфиг | исправлено в v5.58.0 (права `media_rw`); если повторится — прислать логи |
 | Камера ушла в bootloop | аварийный случай | модуль сам отключится после 2 загрузок; флаг `/sdcard/disable_camera` |
 
 ---
