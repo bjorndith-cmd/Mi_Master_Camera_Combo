@@ -1,7 +1,7 @@
-# Мануал: Master Camera Combo v5.58.0 EU
+﻿# Мануал: Master Camera Combo v5.58.0 EU
 ### Xiaomi 13 Ultra (ishtar) & 14 Pro (shennong) & 14 Ultra (aurora) · xiaomi.eu · HyperOS 3 / Android 16
 
-Файл модуля: `Mi13U_Master_Camera_Combo_5_v5.58.0_EU_LocalAI_by_borndead.zip`  
+Файл модуля: `Mi13U_Leica_Master_Camera_Suite_v5.58.0_EU_Definitive_by_borndead.zip`  
 Репозиторий проекта: `https://github.com/bjorndith-cmd/Mi_Master_Camera_Combo`
 
 > В этом мануале настройки называются так, как они подписаны в камере. Латинские имена в скобках — технические ключи (`pref_*`), по ним можно искать в логах. Номера пунктов меню не используются: нумерация меняется между сборками.
